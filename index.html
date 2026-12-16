@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>救世主キラ伝説</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Irish+Grover&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/a-lenda-de-kira.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="selection:bg-[#4A7EFF] selection:text-white">
+
+  <audio id="kira-theme-audio" preload="auto">
+    <source src="music/tema-kira.mp3" type="audio/mpeg">
+  </audio>
+
+  <section id="screen-1" class="fixed inset-0 z-40 damask-bg flex flex-col items-center justify-center p-4">
+    <div class="relative w-[min(92vw,720px)] aspect-[4/3] max-h-[70vh] flex items-center justify-center select-none">
+      <img
+        id="kira-emblem-img-1"
+        src="img/a-lenda-de-kira.png"
+        alt="Baroque Winged Heart Emblem - The Legend of Savior Kira"
+        class="kira-emblem-img w-full h-full object-contain"
+      >
+
+      <div class="emblem-overlay-wrapper absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+        <div class="-mt-2 sm:-mt-4 max-w-[260px] sm:max-w-[340px] space-y-1.5 sm:space-y-2">
+          <h1 class="font-jp font-extrabold text-xl sm:text-3xl tracking-widest emblem-inner-text">
+            救世主キラ伝説
+          </h1>
+          <p class="font-grover text-sm sm:text-lg emblem-inner-text">
+            The Legend of Savior Kira
+          </p>
+          <p class="font-jp text-[10px] sm:text-xs leading-relaxed emblem-inner-text">
+            この世の正義を求める者のみ<br>
+            真実と道徳を問う者のみ<br>
+            この入り口からお入り下さい
+          </p>
+          <p class="font-times italic text-[11px] sm:text-xs emblem-inner-text">
+            Only those who seek Justice and the New World:<br>
+            enter through this portal.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 sm:mt-8 z-30">
+      <button id="btn-enter-portal" type="button" onclick="window.goToIndexScreen && window.goToIndexScreen()" class="kira-enter-btn font-grover px-8 sm:px-11 py-1.5 sm:py-2 text-sm sm:text-base font-bold uppercase">
+        ENTER
+      </button>
+    </div>
+  </section>
+
+  <section id="screen-2" class="fixed inset-0 z-30 hidden damask-bg flex-col items-center justify-center p-6">
+    <div class="text-center mb-9 sm:mb-12">
+      <p class="font-jp font-semibold text-xl sm:text-3xl tracking-[0.22em] title-hero-glow">
+        ようこそ
+      </p>
+      <h2 class="font-jp font-extrabold text-3xl sm:text-5xl tracking-[0.12em] title-hero-glow mt-1.5">
+        救世主キラ伝説へ
+      </h2>
+      <p class="font-grover text-base sm:text-xl text-[#F0ECE1] mt-2.5 silver-glow tracking-wider">
+        Portal of the New World Followers
+      </p>
+    </div>
+
+    <div class="w-full max-w-3xl flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14">
+      <div class="w-64 sm:w-80 shrink-0 pointer-events-none">
+        <img
+          id="kira-emblem-img-2"
+          src="img/a-lenda-de-kira.png"
+          alt="Baroque Winged Heart"
+          class="kira-emblem-pulse w-full h-auto object-contain"
+        >
+      </div>
+
+      <ul id="index-channels-list" class="kira-index-list space-y-5 sm:space-y-6">
+        <li class="kira-index-item">
+          <a href="pages/regras.html" class="font-grover text-xl sm:text-2xl text-[#F0ECE1] underline silver-glow hover:text-white cursor-pointer text-left block">
+            Codes of the New World
+          </a>
+        </li>
+        <li class="kira-index-item">
+          <button type="button" data-channel="geral" onclick="window.openForumChannel && window.openForumChannel('geral')" class="index-channel-link font-grover text-xl sm:text-2xl text-[#F0ECE1] underline silver-glow hover:text-white cursor-pointer text-left">
+            New World Forum
+          </button>
+        </li>
+        <li class="kira-index-item">
+          <a href="pages/suplicas.html" class="font-grover text-xl sm:text-2xl text-[#F0ECE1] underline silver-glow hover:text-white cursor-pointer text-left block">
+            Petitions to Savior Kira
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <main id="screen-3" class="hidden flex-col w-full h-screen bg-[#121216] overflow-hidden">
+    <div class="bbs-three-columns">
+      <aside class="bg-[#DCDCE0] text-[#121216] border-r-2 border-[#464652] p-2.5 overflow-y-auto flex flex-col justify-between text-xs">
+        <div class="space-y-4">
+          <div class="flex items-center">
+            <button id="btn-go-screen-2" type="button" onclick="window.returnToIndexScreen && window.returnToIndexScreen()" class="web2000-btn w-full px-2 py-1 font-bold text-[11px]" title="Back to Directory Menu">
+              Directory Menu
+            </button>
+          </div>
+
+          <div>
+            <h3 class="font-grover text-sm text-[#C9382B] border-b border-[#9e9ea8] pb-0.5 mb-1.5">
+              New World Forum
+            </h3>
+            <nav id="left-chambers-nav" class="space-y-1 text-xs font-times">
+              <button type="button" data-channel="geral" class="left-nav-link active-chamber w-full text-left font-bold">
+                Followers' Board
+              </button>
+              <button type="button" data-channel="justica" class="left-nav-link w-full text-left font-bold">
+                Court of Justice
+              </button>
+            </nav>
+          </div>
+
+          <div class="space-y-1.5">
+            <h4 class="font-grover text-xs text-[#C9382B] border-b border-[#9e9ea8] pb-0.5">
+              Laws of the New World
+            </h4>
+            <p class="text-[11px] text-[#121216] leading-snug">
+              Fictional portal dedicated to discussions on justice and morality. Read the full code before participating:
+            </p>
+            <a href="pages/regras.html" class="left-nav-link font-bold text-[11px]">
+               Read Full Codes 
+            </a>
+          </div>
+        </div>
+
+      </aside>
+
+      <section id="center-column-scroll" class="bg-[#121216] text-[#F0ECE1] overflow-y-auto flex flex-col">
+        <div class="bg-gradient-to-r from-[#1c1638] via-[#261d4d] to-[#161a33] border-b border-[#3f3766] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div>
+            <h2 id="center-chamber-heading" class="font-grover text-lg sm:text-xl text-[#F0ECE1] leading-tight">
+              Followers' Board
+            </h2>
+            <p id="center-chamber-desc" class="text-xs text-[#c4d2ff] font-times">
+              Main channel for Kira's followers to share reflections on ethics, morality, and the New World.
+            </p>
+          </div>
+        </div>
+
+        <div id="cbox-section-container" class="p-3 flex-1 flex flex-col">
+          <div class="cbox-seamless-wrap flex-1 min-h-[460px]">
+            <iframe
+              id="kira-cbox-iframe"
+              data-src="https://www3.cbox.ws/box/?boxid=3562048&boxtag=P7aIDI"
+              width="100%"
+              height="100%"
+              style="min-height: 460px; background-color: #121216;"
+              allowtransparency="yes"
+              allow="autoplay"
+              frameborder="0"
+              marginheight="0"
+              marginwidth="0"
+              scrolling="auto">
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <aside class="bg-[#16161C] text-[#F0ECE1] border-l-2 border-[#343440] overflow-y-auto flex flex-col justify-between text-xs">
+        <div>
+          <div class="p-2.5 space-y-4">
+            <div class="bg-[#121216] border border-[#2e2e3a] p-2.5 space-y-1.5">
+              <p class="font-grover text-xs text-[#C9382B] border-b border-[#282834] pb-0.5">
+                Sanctuary of Petitions
+              </p>
+              <p class="text-[11px] text-[#DCDCE0] leading-snug">
+                Wish to inscribe a symbolic name or moral cause into the Savior's ledger?
+              </p>
+              <a href="pages/suplicas.html" class="inline-block text-[#4A7EFF] underline font-bold text-[11px] hover:text-[#F0ECE1] pt-0.5">
+                Petitions to Savior Kira 
+              </a>
+            </div>
+
+            <div class="bg-[#121216] border border-[#2e2e3a] p-2 space-y-2">
+              <p class="font-grover text-xs text-[#C9382B] border-b border-[#282834] pb-0.5">
+                Prayer to Savior Kira
+              </p>
+              <blockquote class="text-[11px] italic text-[#DCDCE0] border-l-2 border-[#C9382B] pl-2 leading-snug">
+                “Oh, Savior who watches over the abyss of corruption, may Your scales never falter before the powerful, nor Your light fade where impunity dwells. Cleanse the world of the rot that consumes the innocent, judge with the coldness of reason and the weight of truth, and raise from the ashes of chaos the realm of absolute peace. We, who walk in the shadow of doubt, surrender our pleas to Your judgment: let justice prevail, though the world perish.”
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

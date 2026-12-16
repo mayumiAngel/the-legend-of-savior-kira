@@ -1,0 +1,182 @@
+:root {
+  --bg-abyss: #121216;
+  --bbs-light: #DCDCE0;
+  --baroque-pearl: #F0ECE1;
+  --retro-blue: #4A7EFF;
+  --rust-red: #C9382B;
+  --right-col-dark: #16161C;
+  --right-header-light: #C8C8CE;
+  --panel-dark: #16161C;
+}
+
+/*BLOQUEIO DE SELEÇÃO EM TÍTULOS E ELEMENTOS DE INTERFACE*/
+h1,
+h2,
+h3,
+h4,
+header,
+button,
+a,
+.font-grover,
+.font-jp,
+.title-hero-glow,
+.silver-glow,
+.emblem-overlay-wrapper,
+.kira-index-list,
+.index-channel-link,
+.left-nav-link {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+textarea{
+  height: 150px;
+}
+
+html,
+body {
+  cursor: url("../img/pointer-style/pointer-default.png") 4 3, auto;
+}
+
+a,
+button,
+[role='button'],
+.kira-enter-btn,
+.web2000-btn,
+.left-nav-link,
+.index-channel-link {
+  cursor: url("../img/pointer-style/pointer-select.png") 32 3, pointer !important;
+}
+
+input[type='text'],
+textarea {
+  cursor: url("../img/pointer-style/pointer-text.png") 4 60, text !important;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4a58 #121216;
+}
+
+body {
+  background-color: var(--bg-abyss);
+  color: var(--baroque-pearl);
+  font-family: 'Times New Roman', Times, serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-grover {
+  font-family: 'Irish Grover', cursive;
+  letter-spacing: 0.04em;
+}
+
+.font-jp {
+  font-family: 'Shippori Mincho', serif;
+}
+
+.font-times {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.damask-bg {
+  background-color: #121216;
+  background-image:
+    radial-gradient(circle at 50% 48%, rgba(240, 236, 225, 0.11) 0%, rgba(18, 18, 22, 0.96) 66%),
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F0ECE1' stroke-opacity='0.055' stroke-width='1'%3E%3Ccircle cx='70' cy='70' r='56'/%3E%3Ccircle cx='70' cy='70' r='36'/%3E%3Ccircle cx='70' cy='70' r='18'/%3E%3Cpath d='M70 6 C84 34, 106 56, 134 70 C106 84, 84 106, 70 134 C56 106, 34 84, 6 70 C34 56, 56 34, 70 6 Z'/%3E%3Cpath d='M22 22 Q70 50 118 22 Q90 70 118 118 Q70 90 22 118 Q50 70 22 22 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover, 140px 140px;
+  background-position: center, center;
+}
+
+.silver-glow {
+  color: #F0ECE1;
+  text-shadow:
+    0 0 8px rgba(240, 236, 225, 0.75),
+    0 0 18px rgba(74, 126, 255, 0.45);
+}
+
+.title-hero-glow {
+  color: #FFFFFF;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.95),
+    0 0 14px rgba(240, 236, 225, 0.95),
+    0 0 28px rgba(240, 236, 225, 0.65),
+    0 0 42px rgba(74, 126, 255, 0.55);
+}
+
+.kira-enter-btn {
+  position: relative;
+  z-index: 30;
+  pointer-events: auto;
+  background: linear-gradient(180deg, #F0ECE1 0%, #C8C8CE 100%);
+  color: #121216;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #4e4e58;
+  border-bottom: 2px solid #4e4e58;
+  box-shadow: 0 0 18px rgba(240, 236, 225, 0.55), 0 4px 14px rgba(0, 0, 0, 0.95);
+  letter-spacing: 0.24em;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.kira-enter-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #DCDCE0 100%);
+  box-shadow: 0 0 24px rgba(240, 236, 225, 0.85), 0 0 10px rgba(74, 126, 255, 0.7);
+  transform: scale(1.04);
+}
+
+.kira-enter-btn:active {
+  border-top: 2px solid #4e4e58;
+  border-left: 2px solid #4e4e58;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: scale(0.98);
+}
+
+.web2000-btn {
+  background: linear-gradient(180deg, #F0ECE1 0%, #C8C8CE 100%);
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #5c5c68;
+  border-bottom: 1px solid #5c5c68;
+  color: #121216;
+  touch-action: manipulation;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.web2000-btn:hover {
+  background: #ffffff;
+  box-shadow: 0 0 14px rgba(240, 236, 225, 0.5);
+}
+
+.web2000-btn:active {
+  border-top: 1px solid #5c5c68;
+  border-left: 1px solid #5c5c68;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+html.is-loading,
+html.is-loading body,
+html.is-loading * {
+  cursor: url("../img/pointer-style/pointer-loading.png") 32 18, wait !important;
+}

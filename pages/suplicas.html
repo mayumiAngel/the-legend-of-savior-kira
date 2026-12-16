@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petitions to Savior Kira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Irish+Grover&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/a-lenda-de-kira.png">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body class="bg-[#121216] min-h-screen overflow-x-hidden selection:bg-[#4A7EFF] selection:text-white">
+
+  <div id="suplicas-screen" class="damask-bg min-h-screen flex flex-col justify-between relative">
+
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden p-4">
+      <img
+        id="kira-bg-logo"
+        src="../img/a-lenda-de-kira.png"
+        alt="Baroque Winged Heart Emblem - The Legend of Savior Kira"
+        class="kira-bg-watermark w-[min(96vw,840px)] max-h-[88vh] object-contain"
+      >
+    </div>
+
+    <header class="relative z-20 w-full p-4 sm:p-6 flex items-center justify-between">
+      <a id="btn-back-menu" href="../index.html?menu=1" class="web2000-btn px-3.5 py-1.5 text-xs font-bold shadow-lg" title="Back to Directory Menu">
+        Back to Directory Menu
+      </a>
+
+      <span class="font-jp text-xs text-[#9e9eb0] tracking-widest hidden sm:inline">
+        救世主キラ伝説
+      </span>
+    </header>
+
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-6">
+      <div class="parchment-glass w-full max-w-lg p-6 sm:p-8 space-y-5">
+        <div class="border-b border-[#3a3748] pb-3.5 text-center space-y-1.5">
+          <p class="font-jp text-xs text-[#C9382B] tracking-widest">救世主への嘆願</p>
+          <h1 class="font-grover text-2xl sm:text-3xl text-[#F0ECE1] silver-glow">
+            ♥ Petition to Savior Kira
+          </h1>
+          <p class="text-xs text-[#DCDCE0] font-times leading-relaxed">
+            Inscribe a name or symbolic account of injustice for record on this page.
+          </p>
+        </div>
+
+        <form id="kira-petition-form" class="space-y-4 text-xs">
+          <div>
+            <label for="petition-target-name" class="block text-[#F0ECE1] mb-1.5 font-bold">
+              Name for Symbolic Judgment:
+            </label>
+            <input
+              id="petition-target-name"
+              type="text"
+              maxlength="80"
+              required
+              placeholder="Enter a name..."
+              class="w-full bg-[#121216]/90 border border-[#4e4a60] px-3 py-2 text-[#F0ECE1] font-times text-sm focus:border-[#4A7EFF] outline-none"
+            >
+          </div>
+
+          <div>
+            <label for="petition-reason" class="block text-[#F0ECE1] mb-1.5">
+              Account of Injustice or Moral Cause (optional):
+            </label>
+            <textarea
+              id="petition-reason"
+              rows="4"
+              maxlength="777"
+              placeholder="Briefly describe the moral cause..."
+              class="w-full bg-[#121216]/90 border border-[#4e4a60] px-3 py-2 text-[#F0ECE1] font-times text-xs focus:border-[#4A7EFF] outline-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button id="btn-clear-form" type="button" class="web2000-btn px-3.5 py-1.5 text-xs">
+              Clear Fields
+            </button>
+            <button type="submit" class="kira-enter-btn font-grover px-6 py-1.5 text-xs sm:text-sm font-bold uppercase">
+              Inscribe Name
+            </button>
+          </div>
+        </form>
+
+        <div id="petition-feedback" class="hidden border border-[#C9382B] bg-[#1a1114]/95 p-3.5 text-xs space-y-1">
+          <p class="font-grover text-sm text-[#C9382B]">
+            ✦ Name Inscribed in the Savior's Ledger
+          </p>
+          <p id="petition-feedback-text" class="text-[#F0ECE1] leading-relaxed"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="relative z-20 p-3 text-center text-[11px] text-[#8a8a9c] italic">
+      local simulation only, no external submission.
+    </footer>
+
+  </div>
+
+  <script src="../js/suplicas.js">
+    (function () {
+      let loadingTimer = null;
+      function setLoadingCursor(isLoading, autoClearMs = 0) {
+        if (loadingTimer) {
+          clearTimeout(loadingTimer);
+          loadingTimer = null;
+        }
+        if (isLoading) {
+          document.documentElement.classList.add('is-loading');
+          if (autoClearMs > 0) {
+            loadingTimer = setTimeout(() => {
+              document.documentElement.classList.remove('is-loading');
+            }, autoClearMs);
+          }
+        } else {
+          document.documentElement.classList.remove('is-loading');
+        }
+      }
+
+      setLoadingCursor(true, 2000);
+
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (link && !link.getAttribute('href').startsWith('#')) {
+          setLoadingCursor(true, 3000);
+        }
+      });
+
+      window.addEventListener('pageshow', () => {
+        setLoadingCursor(true, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
