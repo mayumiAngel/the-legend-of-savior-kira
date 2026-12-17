@@ -98,7 +98,7 @@ body {
   background-color: #121216;
   background-image:
     radial-gradient(circle at 50% 48%, rgba(240, 236, 225, 0.11) 0%, rgba(18, 18, 22, 0.96) 66%),
-    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F0ECE1' stroke-opacity='0.055' stroke-width='1'%3E%3Ccircle cx='70' cy='70' r='56'/%3E%3Ccircle cx='70' cy='70' r='36'/%3E%3Ccircle cx='70' cy='70' r='18'/%3E%3Cpath d='M70 6 C84 34, 106 56, 134 70 C106 84, 84 106, 70 134 C56 106, 34 84, 6 70 C34 56, 56 34, 70 6 Z'/%3E%3Cpath d='M22 22 Q70 50 118 22 Q90 70 118 118 Q70 90 22 118 Q50 70 22 22 Z'/%3E%3C/g%3E%3C/svg%3E");
+    url("/img/kira-bg.jpeg"));
   background-size: cover, 140px 140px;
   background-position: center, center;
 }
