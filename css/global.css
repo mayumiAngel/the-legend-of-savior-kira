@@ -98,7 +98,7 @@ body {
   background-color: #121216;
   background-image:
     radial-gradient(circle at 50% 48%, rgba(240, 236, 225, 0.11) 0%, rgba(18, 18, 22, 0.96) 66%),
-    url("../img/kira-bg.jpeg"));
+    url("../img/kira-bg.jpeg");
   background-size: cover, 140px 140px;
   background-position: center, center;
 }
